@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Schepper Site Progress ERP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            --primary-orange: #FF6B35;
+            --secondary-orange: #FFA560;
+            --light-orange: #FFE5D9;
+            --dark-grey: #4A4A4A;
+            --medium-grey: #7D7D7D;
+            --light-grey: #F5F5F5;
+            --white: #FFFFFF;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #F44336;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--light-grey) 0%, var(--white) 100%);
+            min-height: 100vh;
+            color: var(--dark-grey);
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-upload {
+            width: 150px;
+            height: 150px;
+            border-radius: 15px;
+            background: var(--white);
+            border: 3px dashed var(--primary-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .logo-upload:hover {
+            transform: scale(1.05);
+            border-style: solid;
+        }
+
+        .logo-upload img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-orange);
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 28px; font-weight: 700; }
+        h2 { font-size: 22px; font-weight: 600; }
+        h3 { font-size: 18px; font-weight: 500; }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-grey);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-grey);
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--medium-grey);
+            color: var(--white);
+            margin-top: 10px;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .nav-header {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .nav-header h2 {
+            color: var(--white);
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--white);
+            color: var(--primary-orange);
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary-orange);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .project-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-active {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .status-pending {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        .status-completed {
+            background: var(--medium-grey);
+            color: var(--white);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--light-grey);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .photo-upload-area {
+            border: 2px dashed var(--primary-orange);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--light-orange);
+            opacity: 0.7;
+        }
+
+        .photo-upload-area:hover {
+            opacity: 1;
+            border-style: solid;
+        }
+
+        .photo-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .photo-preview img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--primary-orange);
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: var(--white);
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 5px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: var(--light-grey);
+            border-radius: 25px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .tab.active {
+            background: var(--primary-orange);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: var(--white);
+            font-weight: 500;
+            z-index: 1000;
+            animation: slideIn 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        .notification.warning {
+            background: var(--warning);
+        }
+
+        .reminder-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--danger);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+            animation: pulse 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .chart-container {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .chart-label {
+            width: 100px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .chart-value-bar {
+            flex: 1;
+            height: 30px;
+            background: var(--light-grey);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 0 10px;
+        }
+
+        .chart-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .report-preview {
+            background: var(--light-grey);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .share-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .share-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .share-email {
+            background: #4285F4;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="card">
+            <div class="logo-container">
+                <div class="logo-upload" onclick="uploadLogo()">
+                    <img id="logoImg" src="" alt="Upload Logo" style="display:none;">
+                    <span id="logoText">📸 Click to Upload Logo</span>
+                </div>
+                <input type="file" id="logoInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)">
+            </div>
+            
+            <h1 style="text-align: center;">Schepper Site Progress</h1>
+            
+            <div class="form-group">
+                <label>Select Company</label>
+                <select id="companySelect">
+                    <option value="">-- Select Company --</option>
+                    <option value="SEPL">SEPL - Schepper Engineering</option>
+                    <option value="SMCPL">SMCPL - Schepper Metal Ceilings</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email">
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password">
+            </div>
+            
+            <button class="btn btn-primary" onclick="login()">Login</button>
+            <button class="btn btn-secondary" onclick="showChangePassword()">Change Password</button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainDashboard" class="container hidden">
+        <div class="nav-header">
+            <h2 id="userWelcome">Welcome</h2>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showReminders()">📅</button>
+                <button class="nav-btn" onclick="showAnalytics()">📊</button>
+                <button class="nav-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="tab-container">
+            <div class="tab active" onclick="showTab('projects')">Projects</div>
+            <div class="tab" onclick="showTab('newProject')">New Project</div>
+            <div class="tab" onclick="showTab('reports')">Reports</div>
+            <div class="tab" onclick="showTab('settings')">Settings</div>
+        </div>
+
+        <!-- Projects Tab -->
+        <div id="projectsTab" class="tab-content">
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalProjects">0</div>
+                    <div class="stat-label">Total Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeProjects">0</div>
+                    <div class="stat-label">Active Projects</div>
+                </div>
+            </div>
+            
+            <h3>Your Projects</h3>
+            <div id="projectsList"></div>
+        </div>
+
+        <!-- New Project Tab -->
+        <div id="newProjectTab" class="tab-content hidden">
+            <div class="card">
+                <h3>Create New Project</h3>
+                <div class="form-group">
+                    <label>Project Name *</label>
+                    <input type="text" id="projectName" placeholder="Enter project name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Location *</label>
+                    <input type="text" id="projectLocation" placeholder="Enter location">
+                </div>
+                
+                <div class="form-group">
+                    <label>Sales Person Name</label>
+                    <input type="text" id="salesPerson" placeholder="Enter sales person name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Product</label>
+                    <input type="text" id="product" placeholder="Enter product details">
+                </div>
+                
+                <div class="form-group">
+                    <label>Installer Name</label>
+                    <input type="text" id="installer" placeholder="Enter installer name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Installation Type *</label>
+                    <select id="installationType">
+                        <option value="Metal Ceiling">Metal Ceiling</option>
+                        <option value="Exterior Cladding">Exterior Cladding</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Start Date *</label>
+                    <input type="date" id="startDate">
+                </div>
+                
+                <div class="form-group">
+                    <label>Approx Completion Date</label>
+                    <input type="date" id="completionDate">
+                </div>
+                
+                <div class="form-group">
+                    <label>Available Manpower</label>
+                    <input type="number" id="manpower" placeholder="Number of workers">
+                </div>
+                
+                <div class="form-group">
+                    <label>Execution Person (Site Supervisor)</label>
+                    <input type="text" id="executionPerson" placeholder="Enter supervisor name">
+                </div>
+                
+                <button class="btn btn-primary" onclick="createProject()">Create Project</button>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reportsTab" class="tab-content hidden">
+            <div class="chart-container">
+                <h3>Project Progress Overview</h3>
+                <div id="progressChart"></div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="generateFullReport()">Generate Full Report</button>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settingsTab" class="tab-content hidden">
+            <div class="card">
+                <h3>Settings</h3>
+                
+                <div class="form-group">
+                    <label>Assign Projects to Buddy</label>
+                    <select id="buddySelect">
+                        <option value="">-- Select Buddy --</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="assignBuddy()" style="margin-top:10px;">Assign All Projects</button>
+                </div>
+                
+                <div class="form-group">
+                    <label>Daily Reminder Time</label>
+                    <input type="time" id="reminderTime" value="10:00">
+                    <button class="btn btn-secondary" onclick="saveReminderTime()" style="margin-top:10px;">Save Reminder</button>
+                </div>
+                
+                <button class="btn btn-danger" onclick="changePassword()" style="margin-top:20px;">Change Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Details Screen -->
+    <div id="projectDetails" class="container hidden">
+        <div class="nav-header">
+            <h2 id="projectTitle">Project Details</h2>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="backToDashboard()">← Back</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Daily Progress Update</h3>
+            <p id="currentDate" style="color: var(--medium-grey); margin-bottom: 15px;"></p>
+            
+            <div class="form-group">
+                <label>Today's Progress (%)</label>
+                <input type="number" id="dailyProgress" min="0" max="100" placeholder="Enter progress percentage">
+            </div>
+            
+            <div class="form-group">
+                <label>Work Description *</label>
+                <textarea id="workDescription" placeholder="Describe today's work..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Issues/Challenges (if any)</label>
+                <textarea id="issues" placeholder="Any issues faced today..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Tomorrow's Plan</label>
+                <textarea id="tomorrowPlan" placeholder="What's planned for tomorrow..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Site Status</label>
+                <select id="siteStatus">
+                    <option value="Active">Active</option>
+                    <option value="On Hold">On Hold</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Upload Progress Photos</label>
+                <div class="photo-upload-area" onclick="document.getElementById('photoInput').click()">
+                    📷 Click to upload photos
+                </div>
+                <input type="file" id="photoInput" multiple accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+                <div class="photo-preview" id="photoPreview"></div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="saveDailyProgress()">Save Progress</button>
+            <button class="btn btn-success" onclick="generateProjectReport()">Generate Report</button>
+        </div>
+
+        <div class="card">
+            <h3>Progress History</h3>
+            <div id="progressHistory"></div>
+        </div>
+    </div>
+
+    <!-- Reminder Badge -->
+    <div id="reminderBadge" class="reminder-badge hidden" onclick="showPendingUpdates()">
+        <span id="reminderCount">!</span>
+    </div>
+
+    <script>
+        // Initialize app data
+        let currentUser = null;
+        let currentProject = null;
+        let projects = [];
+        let users = [
+            {email: 'admin@schepper.in', password: 'Schepper@1234', role: 'admin', name: 'Admin'},
+            {email: 'nilesh@schepper.in', password: 'Schepper@1234', role: 'user', name: 'Nilesh'},
+            {email: 'paresh@schepper.in', password: 'Schepper@1234', role: 'user', name: 'Paresh'},
+            {email: 'dinesh@schepper.in', password: 'Schepper@1234', role: 'user', name: 'Dinesh'},
+            {email: 'manish@schepper.in', password: 'Schepper@1234', role: 'user', name: 'Manish'},
+            {email: 'jaswant@schepper.in', password: 'Schepper@1234', role: 'user', name: 'Jaswant'},
+            {email: 'saikiran@schepper.in', password: 'Schepper@1234', role: 'user', name: 'Saikiran'},
+            {email: 'naveed@schepper.in', password: 'Schepper@1234', role: 'user', name: 'Naveed'},
+            {email: 'rajesh@schepper.in', password: 'Schepper@1234', role: 'user', name: 'Rajesh'},
+            {email: 'p1@schepper.in', password: 'Schepper@1234', role: 'user', name: 'P1'}
+        ];
+
+        // Load data from localStorage
+        function loadData() {
+            const savedProjects = localStorage.getItem('schepperProjects');
+            const savedUsers = localStorage.getItem('schepperUsers');
+            const savedLogo = localStorage.getItem('schepperLogo');
+            
+            if (savedProjects) {
+                projects = JSON.parse(savedProjects);
+            }
+            
+            if (savedUsers) {
+                users = JSON.parse(savedUsers);
+            }
+            
+            if (savedLogo) {
+                document.getElementById('logoImg').src = savedLogo;
+                document.getElementById('logoImg').style.display = 'block';
+                document.getElementById('logoText').style.display = 'none';
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('schepperProjects', JSON.stringify(projects));
+            localStorage.setItem('schepperUsers', JSON.stringify(users));
+        }
+
+        // Upload logo
+        function uploadLogo() {
+            document.getElementById('logoInput').click();
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const logoData = e.target.result;
+                    document.getElementById('logoImg').src = logoData;
+                    document.getElementById('logoImg').style.display = 'block';
+                    document.getElementById('logoText').style.display = 'none';
+                    localStorage.setItem('schepperLogo', logoData);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Login function
+        function login() {
+            const company = document.getElementById('companySelect').value;
+            const email = document.getElementById('loginEmail').value.toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!company) {
+                showNotification('Please select a company', 'error');
+                return;
+            }
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = {...user, company};
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showDashboard();
+                showNotification('Login successful!', 'success');
+                checkDailyReminders();
+            } else {
+                showNotification('Invalid email or password', 'error');
+            }
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainDashboard').classList.remove('hidden');
+            document.getElementById('userWelcome').textContent = `Welcome, ${currentUser.name}`;
+            
+            loadProjects();
+            updateDashboardStats();
+            populateBuddySelect();
+        }
+
+        // Load projects
+        function loadProjects() {
+            const projectsList = document.getElementById('projectsList');
+            const userProjects = projects.filter(p => 
+                (currentUser.role === 'admin' || p.createdBy === currentUser.email) && 
+                p.company === currentUser.company
+            );
+            
+            if (userProjects.length === 0) {
+                projectsList.innerHTML = '<p style="text-align:center; color: var(--medium-grey);">No projects yet. Create your first project!</p>';
+                return;
+            }
+            
+            projectsList.innerHTML = userProjects.map(project => {
+                const progress = calculateProjectProgress(project);
+                return `
+                    <div class="project-card" onclick="openProject('${project.id}')">
+                        <h3>${project.name}</h3>
+                        <p style="color: var(--medium-grey); margin: 5px 0;">📍 ${project.location}</p>
+                        <p style="color: var(--medium-grey); margin: 5px 0;">👷 ${project.executionPerson || 'Not assigned'}</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <span class="project-status status-${project.status.toLowerCase().replace(' ', '')}">${project.status}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Calculate project progress
+        function calculateProjectProgress(project) {
+            if (!project.dailyUpdates || project.dailyUpdates.length === 0) return 0;
+            const latestUpdate = project.dailyUpdates[project.dailyUpdates.length - 1];
+            return latestUpdate.progress || 0;
+        }
+
+        // Update dashboard statistics
+        function updateDashboardStats() {
+            const userProjects = projects.filter(p => 
+                (currentUser.role === 'admin' || p.createdBy === currentUser.email) && 
+                p.company === currentUser.company
+            );
+            
+            document.getElementById('totalProjects').textContent = userProjects.length;
+            document.getElementById('activeProjects').textContent = userProjects.filter(p => p.status === 'Active').length;
+        }
+
+        // Show tab
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            event.target.classList.add('active');
+            
+            if (tabName === 'reports') {
+                generateProgressChart();
+            }
+        }
+
+        // Create new project
+        function createProject() {
+            const project = {
+                id: Date.now().toString(),
+                name: document.getElementById('projectName').value,
+                location: document.getElementById('projectLocation').value,
+                salesPerson: document.getElementById('salesPerson').value,
+                product: document.getElementById('product').value,
+                installer: document.getElementById('installer').value,
+                installationType: document.getElementById('installationType').value,
+                startDate: document.getElementById('startDate').value,
+                completionDate: document.getElementById('completionDate').value,
+                manpower: document.getElementById('manpower').value,
+                executionPerson: document.getElementById('executionPerson').value,
+                status: 'Active',
+                createdBy: currentUser.email,
+                company: currentUser.company,
+                createdAt: new Date().toISOString(),
+                dailyUpdates: []
+            };
+            
+            if (!project.name || !project.location || !project.startDate) {
+                showNotification('Please fill all required fields', 'error');
+                return;
+            }
+            
+            projects.push(project);
+            saveData();
+            showNotification('Project created successfully!', 'success');
+            
+            // Clear form
+            document.querySelectorAll('#newProjectTab input, #newProjectTab select').forEach(input => {
+                input.value = '';
+            });
+            
+            // Go back to projects tab
+            showTab('projects');
+            loadProjects();
+            updateDashboardStats();
+        }
+
+        // Open project details
+        function openProject(projectId) {
+            currentProject = projects.find(p => p.id === projectId);
+            if (!currentProject) return;
+            
+            document.getElementById('mainDashboard').classList.add('hidden');
+            document.getElementById('projectDetails').classList.remove('hidden');
+            document.getElementById('projectTitle').textContent = currentProject.name;
+            document.getElementById('currentDate').textContent = `Date: ${new Date().toLocaleDateString('en-IN')}`;
+            
+            loadProgressHistory();
+        }
+
+        // Load progress history
+        function loadProgressHistory() {
+            const historyDiv = document.getElementById('progressHistory');
+            
+            if (!currentProject.dailyUpdates || currentProject.dailyUpdates.length === 0) {
+                historyDiv.innerHTML = '<p style="color: var(--medium-grey);">No updates yet</p>';
+                return;
+            }
+            
+            historyDiv.innerHTML = currentProject.dailyUpdates.map(update => `
+                <div style="border-left: 3px solid var(--primary-orange); padding-left: 15px; margin-bottom: 15px;">
+                    <p style="font-weight: 600; color: var(--primary-orange);">${new Date(update.date).toLocaleDateString('en-IN')}</p>
+                    <p><strong>Progress:</strong> ${update.progress}%</p>
+                    <p><strong>Work:</strong> ${update.workDescription}</p>
+                    ${update.issues ? `<p><strong>Issues:</strong> ${update.issues}</p>` : ''}
+                    ${update.photos && update.photos.length > 0 ? `<p><strong>Photos:</strong> ${update.photos.length} uploaded</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Handle photo upload
+        function handlePhotoUpload(event) {
+            const files = event.target.files;
+            const preview = document.getElementById('photoPreview');
+            preview.innerHTML = '';
+            
+            for (let file of files) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Save daily progress
+        function saveDailyProgress() {
+            const progress = document.getElementById('dailyProgress').value;
+            const workDescription = document.getElementById('workDescription').value;
+            const issues = document.getElementById('issues').value;
+            const tomorrowPlan = document.getElementById('tomorrowPlan').value;
+            const siteStatus = document.getElementById('siteStatus').value;
+            
+            if (!workDescription) {
+                showNotification('Please enter work description', 'error');
+                return;
+            }
+            
+            const update = {
+                date: new Date().toISOString(),
+                progress: progress || 0,
+                workDescription,
+                issues,
+                tomorrowPlan,
+                status: siteStatus,
+                photos: [] // In real app, would store actual photos
+            };
+            
+            if (!currentProject.dailyUpdates) {
+                currentProject.dailyUpdates = [];
+            }
+            
+            currentProject.dailyUpdates.push(update);
+            currentProject.status = siteStatus;
+            
+            saveData();
+            showNotification('Progress saved successfully!', 'success');
+            
+            // Clear form
+            document.getElementById('dailyProgress').value = '';
+            document.getElementById('workDescription').value = '';
+            document.getElementById('issues').value = '';
+            document.getElementById('tomorrowPlan').value = '';
+            document.getElementById('photoPreview').innerHTML = '';
+            
+            loadProgressHistory();
+        }
+
+        // Generate project report
+        function generateProjectReport() {
+            if (!currentProject) return;
+            
+            const report = generateReportContent(currentProject);
+            showReportModal(report, currentProject.name);
+        }
+
+        // Generate full report
+        function generateFullReport() {
+            const userProjects = projects.filter(p => 
+                (currentUser.role === 'admin' || p.createdBy === currentUser.email) && 
+                p.company === currentUser.company
+            );
+            
+            let fullReport = `SCHEPPER SITE PROGRESS REPORT\n`;
+            fullReport += `Company: ${currentUser.company}\n`;
+            fullReport += `Generated: ${new Date().toLocaleString('en-IN')}\n`;
+            fullReport += `\n${'='.repeat(50)}\n\n`;
+            
+            userProjects.forEach(project => {
+                fullReport += generateReportContent(project) + '\n' + '='.repeat(50) + '\n\n';
+            });
+            
+            showReportModal(fullReport, 'Full Report');
+        }
+
+        // Generate report content
+        function generateReportContent(project) {
+            const progress = calculateProjectProgress(project);
+            const latestUpdate = project.dailyUpdates && project.dailyUpdates.length > 0 
+                ? project.dailyUpdates[project.dailyUpdates.length - 1] 
+                : null;
+            
+            let report = `PROJECT: ${project.name}\n`;
+            report += `Location: ${project.location}\n`;
+            report += `Installation Type: ${project.installationType}\n`;
+            report += `Status: ${project.status}\n`;
+            report += `Overall Progress: ${progress}%\n`;
+            report += `Start Date: ${project.startDate}\n`;
+            report += `Expected Completion: ${project.completionDate || 'TBD'}\n`;
+            report += `\n--- Latest Update ---\n`;
+            
+            if (latestUpdate) {
+                report += `Date: ${new Date(latestUpdate.date).toLocaleDateString('en-IN')}\n`;
+                report += `Work Done: ${latestUpdate.workDescription}\n`;
+                if (latestUpdate.issues) {
+                    report += `Issues: ${latestUpdate.issues}\n`;
+                }
+                if (latestUpdate.tomorrowPlan) {
+                    report += `Tomorrow's Plan: ${latestUpdate.tomorrowPlan}\n`;
+                }
+            } else {
+                report += `No updates available\n`;
+            }
+            
+            return report;
+        }
+
+        // Show report modal
+        function showReportModal(reportContent, title) {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <h2>${title}</h2>
+                    <div class="report-preview">${reportContent.replace(/\n/g, '<br>')}</div>
+                    <div class="share-buttons">
+                        <button class="share-btn share-whatsapp" onclick="shareViaWhatsApp('${encodeURIComponent(reportContent)}')">
+                            📱 WhatsApp
+                        </button>
+                        <button class="share-btn share-email" onclick="shareViaEmail('${encodeURIComponent(reportContent)}', '${title}')">
+                            ✉️ Email
+                        </button>
+                    </div>
+                    <button class="btn btn-secondary" onclick="closeModal()" style="margin-top: 15px;">Close</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Share via WhatsApp
+        function shareViaWhatsApp(content) {
+            const text = decodeURIComponent(content);
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(whatsappUrl, '_blank');
+            showNotification('Opening WhatsApp...', 'success');
+        }
+
+        // Share via Email
+        function shareViaEmail(content, subject) {
+            const body = decodeURIComponent(content);
+            const mailtoUrl = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoUrl;
+            showNotification('Opening email client...', 'success');
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.querySelector('.modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Generate progress chart
+        function generateProgressChart() {
+            const chartDiv = document.getElementById('progressChart');
+            const userProjects = projects.filter(p => 
+                (currentUser.role === 'admin' || p.createdBy === currentUser.email) && 
+                p.company === currentUser.company
+            );
+            
+            if (userProjects.length === 0) {
+                chartDiv.innerHTML = '<p style="text-align:center; color: var(--medium-grey);">No projects to display</p>';
+                return;
+            }
+            
+            chartDiv.innerHTML = userProjects.map(project => {
+                const progress = calculateProjectProgress(project);
+                return `
+                    <div class="chart-bar">
+                        <div class="chart-label">${project.name.substring(0, 15)}${project.name.length > 15 ? '...' : ''}</div>
+                        <div class="chart-value-bar">
+                            <div class="chart-fill" style="width: ${progress}%">
+                                ${progress}%
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Back to dashboard
+        function backToDashboard() {
+            document.getElementById('projectDetails').classList.add('hidden');
+            document.getElementById('mainDashboard').classList.remove('hidden');
+            loadProjects();
+            updateDashboardStats();
+        }
+
+        // Check daily reminders
+        function checkDailyReminders() {
+            const today = new Date().toDateString();
+            const lastCheck = localStorage.getItem('lastReminderCheck');
+            
+            if (lastCheck !== today) {
+                const userProjects = projects.filter(p => 
+                    p.createdBy === currentUser.email && 
+                    p.company === currentUser.company &&
+                    p.status === 'Active'
+                );
+                
+                let pendingUpdates = 0;
+                userProjects.forEach(project => {
+                    if (!project.dailyUpdates || project.dailyUpdates.length === 0) {
+                        pendingUpdates++;
+                    } else {
+                        const lastUpdate = project.dailyUpdates[project.dailyUpdates.length - 1];
+                        const lastUpdateDate = new Date(lastUpdate.date).toDateString();
+                        if (lastUpdateDate !== today) {
+                            pendingUpdates++;
+                        }
+                    }
+                });
+                
+                if (pendingUpdates > 0) {
+                    document.getElementById('reminderBadge').classList.remove('hidden');
+                    document.getElementById('reminderCount').textContent = pendingUpdates;
+                    showNotification(`You have ${pendingUpdates} project(s) pending today's update!`, 'warning');
+                }
+                
+                localStorage.setItem('lastReminderCheck', today);
+            }
+        }
+
+        // Show pending updates
+        function showPendingUpdates() {
+            showTab('projects');
+            document.getElementById('reminderBadge').classList.add('hidden');
+        }
+
+        // Populate buddy select
+        function populateBuddySelect() {
+            const buddySelect = document.getElementById('buddySelect');
+            const otherUsers = users.filter(u => 
+                u.email !== currentUser.email && 
+                u.role === 'user'
+            );
+            
+            buddySelect.innerHTML = '<option value="">-- Select Buddy --</option>';
+            otherUsers.forEach(user => {
+                buddySelect.innerHTML += `<option value="${user.email}">${user.name}</option>`;
+            });
+        }
+
+        // Assign buddy
+        function assignBuddy() {
+            const buddyEmail = document.getElementById('buddySelect').value;
+            if (!buddyEmail) {
+                showNotification('Please select a buddy', 'error');
+                return;
+            }
+            
+            projects.forEach(project => {
+                if (project.createdBy === currentUser.email && project.company === currentUser.company) {
+                    project.createdBy = buddyEmail;
+                }
+            });
+            
+            saveData();
+            showNotification('Projects assigned to buddy successfully!', 'success');
+            loadProjects();
+        }
+
+        // Show change password
+        function showChangePassword() {
+            const newPassword = prompt('Enter new password:');
+            if (newPassword && newPassword.length >= 6) {
+                const email = document.getElementById('loginEmail').value || currentUser?.email;
+                if (email) {
+                    const userIndex = users.findIndex(u => u.email === email);
+                    if (userIndex !== -1) {
+                        users[userIndex].password = newPassword;
+                        saveData();
+                        showNotification('Password changed successfully!', 'success');
+                    }
+                } else {
+                    showNotification('Please enter your email first', 'error');
+                }
+            } else if (newPassword) {
+                showNotification('Password must be at least 6 characters', 'error');
+            }
+        }
+
+        // Change password
+        function changePassword() {
+            showChangePassword();
+        }
+
+        // Save reminder time
+        function saveReminderTime() {
+            const time = document.getElementById('reminderTime').value;
+            localStorage.setItem('reminderTime', time);
+            showNotification('Reminder time saved!', 'success');
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            currentProject = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('mainDashboard').classList.add('hidden');
+            document.getElementById('projectDetails').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('companySelect').value = '';
+            showNotification('Logged out successfully', 'success');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Show analytics
+        function showAnalytics() {
+            showTab('reports');
+            document.querySelector('.tab').classList.remove('active');
+            document.querySelectorAll('.tab')[2].classList.add('active');
+        }
+
+        // Show reminders
+        function showReminders() {
+            checkDailyReminders();
+        }
+
+        // Initialize app
+        window.onload = function() {
+            loadData();
+            
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+                checkDailyReminders();
+            }
+            
+            // Set today's date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('startDate').value = today;
+        };
+
+        // Auto-save every 30 seconds
+        setInterval(saveData, 30000);
+    </script>
+</body>
+</html>
